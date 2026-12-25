@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.0.1 (December 25, 2026)
+
+### Changed
+
+- Switch to the source-available MIT + NO CLAUDE License (MITNC-1.0).
+- Set the npm license field to `SEE LICENSE IN LICENSE`.
+
 ---
 
 ## v2.0.0 (September 7, 2026)
