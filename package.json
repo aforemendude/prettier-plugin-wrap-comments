@@ -53,7 +53,8 @@
     "url": "git+https://github.com/aforemendude/prettier-plugin-wrap-comments.git"
   },
   "scripts": {
-    "benchmark": "vitest bench --run",
+    "benchmark": "npm run benchmark:build && vitest bench --config vitest.benchmark.config.ts --run dist/benchmark/test/benchmark/format.bench.js",
+    "benchmark:build": "npm run build && tsc --project tsconfig.benchmark.json",
     "build": "npm run clean && tsc -p tsconfig.build.json",
     "clean": "node scripts/clean.mjs",
     "format": "prettier --write --cache --cache-strategy metadata .",
