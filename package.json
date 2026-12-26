@@ -5,13 +5,13 @@
   },
   "description": "A Prettier plugin that wraps non-JSDoc JavaScript and TypeScript comments as Markdown.",
   "devDependencies": {
-    "@types/node": "20.19.43",
+    "@types/node": "22.20.8",
     "prettier": "3.9.6",
     "prettier-plugin-jsdoc": "1.8.1",
     "prettier-plugin-wrap-comments-stable": "npm:@aforemendude/prettier-plugin-wrap-comments@1.2.0",
     "typescript": "7.0.2",
     "vite": "8.2.2",
-    "vitest": "4.1.11"
+    "vitest": "5.1.2"
   },
   "devEngines": {
     "runtime": {
