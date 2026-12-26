@@ -208,21 +208,21 @@ The plugin leaves these comments unchanged:
 `npm run benchmark` compares uncached, in-memory `prettier.format()` calls with and without the plugin across five
 generated files. Lower times are better. The plugin/plain column divides the plugin mean by the plain Prettier mean.
 
-These results are from a representative run on August 8, 2026, using Linux 6.8, an Intel Core i7-10750H, Node.js
-24.18.0, Prettier 3.9.6, and Vitest 4.1.10. The suite was configured with `time: 500`, `iterations: 10`,
+These results are from a representative run on December 26, 2026, using Linux 7.0, an Intel Processor N95, Node.js
+24.24.0, Prettier 3.9.6, and Vitest 5.1.2. The suite was configured with `time: 500`, `iterations: 10`,
 `warmupTime: 100`, and `warmupIterations: 2` for each case.
 
 | Generated workload                         | Characters | Plain Prettier mean |        Plugin mean | Plugin/plain |
 | ------------------------------------------ | ---------: | ------------------: | -----------------: | -----------: |
-| Comment-free JavaScript                    |     29,995 |  54.78 ms (±10.09%) |  45.59 ms (±5.82%) |        0.83× |
-| Code-heavy JavaScript with sparse comments |     30,494 |   44.05 ms (±3.22%) | 135.66 ms (±3.81%) |        3.08× |
-| Comment-heavy TypeScript                   |     64,432 |  56.75 ms (±11.82%) | 327.61 ms (±2.67%) |        5.77× |
-| Preformatted comment-heavy TypeScript      |     54,467 |   54.54 ms (±2.47%) | 279.65 ms (±2.50%) |        5.13× |
-| JSX-comment-heavy TSX                      |     40,575 |   57.52 ms (±6.87%) | 263.67 ms (±3.83%) |        4.58× |
+| Comment-free JavaScript                    |     29,995 |   63.17 ms (±6.75%) | 60.79 ms (±12.46%) |        0.96× |
+| Code-heavy JavaScript with sparse comments |     30,494 |   56.09 ms (±4.92%) | 171.42 ms (±7.34%) |        3.06× |
+| Comment-heavy TypeScript                   |     64,432 |  69.74 ms (±10.28%) | 403.64 ms (±3.38%) |        5.79× |
+| Preformatted comment-heavy TypeScript      |     54,467 |   65.25 ms (±1.65%) | 346.13 ms (±2.83%) |        5.30× |
+| JSX-comment-heavy TSX                      |     40,575 |  71.56 ms (±12.49%) | 323.43 ms (±4.09%) |        4.52× |
 
 The comment-free case takes the plugin's early exit after scanning for comment delimiters. Its apparent speedup should
 be treated as benchmark variation, not as an expected optimization over plain Prettier. In this run, sparse comments
-took about 3.08× the plain formatting time, while comment-heavy inputs took 4.58–5.77×. These measurements isolate
+took about 3.06× the plain formatting time, while comment-heavy inputs took 4.52–5.79×. These measurements isolate
 formatter work on changed files; enabling the CLI cache above skips that work for unchanged files.
 
 ## Development
